@@ -13,8 +13,11 @@ export NUM_GPUS
 # Find the correct way to generate Nsight log.
 ###########################################################################
 
-# Scaffold
-CUDA_VISIBLE_DEVICES=$LOCAL_GPU_IDS python train_cifar.py \
+# Generate Nsight log using nsys profile
+CUDA_VISIBLE_DEVICES=$LOCAL_GPU_IDS nsys profile \
+    --output="$NSIGHT_LOG_DIR/$NSIGHT_FILE_NAME" \
+    --force-overwrite=true \
+    python train_cifar.py \
     --num_gpu=$NUM_GPUS \
     --data="$DATA_DIR" \
     --ckpt="$CKPT_DIR" \
